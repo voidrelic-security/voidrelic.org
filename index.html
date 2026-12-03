@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Void Relic — independent security research</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--fg:#1a1a1a;--dim:#5a5a5a;--line:#e0e0e0}
+*{box-sizing:border-box}
+body{max-width:760px;margin:0 auto;padding:3rem 1.25rem 5rem;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--fg);background:#fff}
+h1{font-size:1.6rem;margin:0 0 .25rem;letter-spacing:-.01em}
+.sub{color:var(--dim);font-size:.9rem;margin-bottom:2.5rem}
+h2{font-size:1.05rem;margin:2.5rem 0 .75rem;padding-bottom:.4rem;border-bottom:1px solid var(--line)}
+a{color:#0b5cad}
+.card{border:1px solid var(--line);border-radius:8px;padding:1.1rem 1.25rem;margin:1rem 0}
+.card h3{margin:0 0 .35rem;font-size:1rem}
+.meta{color:var(--dim);font-size:.85rem}
+ul{padding-left:1.2rem}
+li{margin:.35rem 0}
+footer{margin-top:4rem;padding-top:1.25rem;border-top:1px solid var(--line);color:var(--dim);font-size:.85rem}
+code{background:#f4f4f4;padding:.1em .35em;border-radius:3px;font-size:.9em}
+</style></head><body>
+
+<h1>Void Relic</h1>
+<div class="sub">independent security research &middot; security@voidrelic.org</div>
+
+<p>We assess systems that are reachable from the public internet, under coordinated disclosure
+norms. We publish what we find, we withhold what would cause harm, and we keep the record of how
+a vendor responded.</p>
+
+<h2>Publications</h2>
+
+<div class="card">
+<h3>VAST Data / Cosmos Labs — external security assessment</h3>
+<div class="meta">Published 2026-12-03 &middot; 626 findings, 38 critical &middot; 21 messages over 36 days</div>
+<p style="margin:.6rem 0 .4rem">An assessment of the environment VAST Data operates at
+thecosmoslabs.com. The public edition states the class of weakness, the count, and the business
+consequence. It contains no credentials, no customer data, no tenant identities and no
+reproduction steps.</p>
+<p style="margin:0"><a href="https://github.com/voidrelic-security/vast-data-2026">Report</a>
+&middot; <a href="https://github.com/voidrelic-security/vast-data-2026/blob/main/appendix/severity.csv">Finding index (CSV)</a>
+&middot; <a href="https://web.archive.org/web/20261203142923/https://github.com/voidrelic-security/vast-data-2026">Archived copy</a></p>
+</div>
+
+<h2>How we work</h2>
+<ul>
+<li>We test only what a vendor exposes to the public internet, and only read what is needed to
+establish that a weakness is real.</li>
+<li>We notify the vendor before we publish, and we say what we will publish and when.</li>
+<li>We do not sell findings, we do not offer them to competitors, and we do not publish
+exploitation steps.</li>
+<li>Where a vendor operates a disclosure programme, we follow it. Where it does not, we follow
+coordinated disclosure norms and we record what happened.</li>
+</ul>
+
+<h2>The private edition</h2>
+<p>A complete technical edition exists, with reproduction steps and raw evidence. It is available
+to the vendor concerned, to any tenant identified in it on proof of tenancy, and to any regulator
+with jurisdiction. It is not published. Requests go to
+<a href="mailto:security@voidrelic.org">security@voidrelic.org</a>.</p>
+
+<h2>Contact</h2>
+<p><a href="mailto:security@voidrelic.org">security@voidrelic.org</a></p>
+
+<footer>
+Void Relic is an independent research identity. We do not disclose individual identity at the
+technical review stage; identity and compliance requirements are met at any payment or legal
+stage. This site is served from a public repository; its contents are versioned and archived.
+</footer>
+
+</body></html>
