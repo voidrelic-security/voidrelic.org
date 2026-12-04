@@ -1,0 +1,53 @@
+Date: Wed, 04 Nov 2026 04:46:51 +0000
+From: voidrelic research <researcher@voidrelic.org>
+To: security@vast.ai
+Cc: jake@vast.ai
+Subject: Re: URGENT: 90-Day Disclosure Deadline Active - Critical IDOR Report
+   Status Required
+Message-ID: <REDACTED-MSGID>
+In-Reply-To: <REDACTED-MSGID>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Aida,
+
+Three messages - 20 October, 21 October and 3 November - have said the
+same thing: additional time is required. Three acknowledgements, no
+disposition. Not one has answered the question I asked on 22 October.
+
+The material needed to answer it was delivered on 19 October: 271
+entries with reproduction steps, and 21 evidence files re-sent
+individually on 21 October at your request. The entire product of the
+work is already in your hands; there is nothing further for me to
+provide.
+
+Your policy, published on 23 July 2025, sets three commitments: triage
+and severity rating within five business days; status updates at least
+every 30 days; Critical resolution within 30 days. Eleven business
+days have passed. No identifier. No rating. No status. No remediation.
+I have met every requirement your policy places on a reporter. You
+have met none of the three it places on you.
+
+A receipt is not a review.
+
+The question is now simple, and I would like a direct answer:
+
+Does Vast.ai intend to triage this submission - yes or no?
+
+If yes: by 19 November 2026, provide the submission identifier, a
+per-entry disposition for the 17 Critical entries (accepted, rejected
+with a technical reason, or deferred with a reason), and a date for
+the remaining entries.
+
+If no: say so. That is a decision, and it should be stated rather than
+implied by silence. I will record it and stop asking.
+
+If neither arrives by 19 November, silence will be recorded as no. I
+will then treat the 90-day period as terminated and publish the
+technical advisory on 3 December 2026, including this correspondence,
+the issue types and the remediation status. No customer data, no
+credentials and no exploitation steps.
+
+Regards,
+voidrelic
