@@ -1,0 +1,31 @@
+seq,date_utc,direction,file,subject,chars,attachments,sha256
+1,2026-10-19T00:04:34Z,out,01_2026-10-19_out.eml,"Re: URGENT: 90-Day Disclosure Deadline Active - Critical IDOR Report
+  Status Required",8227,Vast_AI_Security_Assessment_2026-10.pdf;Vast_AI_Valuation_Basis.pdf;Vast_AI_Redacted_Evidence.zip,9b94483d9c2d2a2370f5f05a70d774afe66833d6ac60adb58519e31f460e4d86
+2,2026-10-20T15:00:00Z,in,02_2026-10-20_in.eml,"Re: URGENT: 90-Day Disclosure Deadline Active - Critical IDOR Report
+  Status Required",9437,,8e90c6c88070b3d71a9bb075d50eb9b56a083331351baedd3cba41bf5680693c
+3,2026-10-20T16:14:40Z,out,03_2026-10-21_out.eml,"Re: URGENT: 90-Day Disclosure Deadline Active - Critical IDOR Report
+  Status Required",2095,README.txt;DOCKER_PROV_EVIDENCE_20260930_redacted.md;MANIFEST.md;VAST-0001_w1617_AWS_IMDS_FINDING_20261003_redacted.md;VAST-0002_w1578_GCP_IMDS_FINDING_20261003_redacted.md;VAST-0003_w1557_JUPYTER_ANON_ROOT_20261002_redacted.json;VAST-0005_w1529_ext_20261002_redacted.json;VAST-0006_w1549_PROVISION_RCE_CRITICAL_20261002_redacted.json;VAST-0007_UPDATE_SCRIPT_MINE_20260930_redacted.md;VAST-0008_TEMPLATE_SUPPLY_SCAN_20260930_redacted.md;VAST-0009_KAALIA_CHANNEL_MINE_20260930_redacted.md;VAST-0010_TEMPLATE_FRESH_SCAN_20260930_redacted.md;VAST-0011_w1612_GH_FULL_SWEEP_20261003_redacted.md;VAST-0012_daemon_304.tar_POINTER.txt;VAST-0013_VAST_ESCALATION_20260930_redacted.md;VAST-0014_FINDING_MACHINE_IDENTITY_20261001_redacted.md;VAST-0015_REGISTRY_MIRROR_DOCS_RISK_20260930_redacted.md;VAST-0016_FINDING_ANON_TEMPLATE_CREDS_20261001_redacted.md;VAST-0017_FINDING_PYWORKER_SSRF_20261001_redacted.md;VAST-0019_FINDINGS_BC_20261001_redacted.md;VAST-0020_w1541_APP_NOAUTH_20261002_redacted.json;VAST-0021_w1552_CONTROLPLANE_CRITICAL_20261002_redacted.json;VAST-0022_w1535_NEIGHBOR_PROOF_20261002_redacted.json,f8cf64a46ea7127b1771f2746fada29c8f7230f6b7cb350bdb2fe909d5c9b96b
+4,2026-10-21T21:57:16Z,in,04_2026-10-21_in.eml,"Re: URGENT: 90-Day Disclosure Deadline Active - Critical IDOR Report
+  Status Required",2775,,d643ecce207bc4e85532886b9f95bf6ee2250ce945384a1c4e4483674b673abd
+5,2026-10-21T22:45:39Z,out,05_2026-10-22_out.eml,"Re: URGENT: 90-Day Disclosure Deadline Active - Critical IDOR Report
+  Status Required",513,,1ba8c611fad6a3630aeefc61407450643471e51f6e74884a1d047cec70d41307
+6,2026-10-27T13:55:57Z,out,06_2026-10-27_out.eml,"Re: URGENT: 90-Day Disclosure Deadline Active - Critical IDOR Report
+  Status Required",825,,83cb3abcfd199203acbcf376474c137996e92df077b6c34327b113a21d0c98de
+7,2026-10-31T07:03:52Z,out,07_2026-10-31_out.eml,"Vulnerability disclosure - no triage result after the published
+  5-business-day window (ref: security@ thread)",1587,,1e522fd03657932130d09a0acfbacf17119c0c52918786121c9a1e85a212228a
+8,2026-11-04T01:55:38Z,in,08_2026-11-03_in.eml,"Re: URGENT: 90-Day Disclosure Deadline Active - Critical IDOR Report
+  Status Required",1511,,51709a152feedc710a92401bbe54176637bb826f60fed07e315297a094c846b8
+9,2026-11-04T04:46:51Z,out,09_2026-11-04_out.eml,"Re: URGENT: 90-Day Disclosure Deadline Active - Critical IDOR Report
+  Status Required",1763,,5deb7c8c23c88061f7b2c3e96c1466e147507b87551e7805eaca1269915b3a0e
+10,2026-11-05T22:45:28Z,in,10_2026-11-05_in.eml,"Re: URGENT: 90-Day Disclosure Deadline Active - Critical IDOR Report
+  Status Required",2207,,91f5bddba4c60995061be1df4498272240b5f5c01811af39536b407f6787d531
+11,2026-11-05T23:05:03Z,out,11_2026-11-06_out.eml,"Re: URGENT: 90-Day Disclosure Deadline Active - Critical IDOR Report
+  Status Required",318,,a5e4d0f0795bd96e4324df00f5e095221b564caad1e21190ee77123bb03c4812
+12,2026-11-20T12:38:28Z,out,12_2026-11-20_out.eml,"Re: URGENT: 90-Day Disclosure Deadline Active - Critical IDOR Report
+  Status Required",3447,Vast_AI_disclosure_record_2026-12-03.pdf,b414bc856e55e4283a8aaf3601f57f486a493a0dc5beb85412662bd2d1fbc9ff
+13,2026-11-21T02:06:00Z,in,13_2026-11-20_in.eml,"Re: URGENT: 90-Day Disclosure Deadline Active - Critical IDOR Report
+  Status Required",5772,,af1f732891160a30f638eb5df7bfee379367bf82c3d659269e3f8d91e734b571
+14,2026-11-21T06:19:48Z,out,14_2026-11-21_out.eml,"Re: URGENT: 90-Day Disclosure Deadline Active - Critical IDOR Report
+  Status Required",12004,,3be6f64ab8df4d6611ab1350ffabb2b03b7d31e4151b960915caa3def90b9ded
+15,2026-12-01T14:20:05Z,in,15_2026-12-01_in.eml,SEC-14 Re: URGENT: 90-Day Disclosure Deadline Active - Critical IDOR Report Status Required,653,,36056fabbc7b968ed245791a79fd897de5f1c847e5fff0b6da58feb230f61d0b
+16,2026-12-01T19:41:16Z,in,16_2026-12-01_in.eml,Re: URGENT: 90-Day Disclosure Deadline Active - Critical IDOR Report Status Required,4459,,800a2b35070c129b1a1e1158720cd303a6df18dbd38999ba3a6e0a3b8e93d263
