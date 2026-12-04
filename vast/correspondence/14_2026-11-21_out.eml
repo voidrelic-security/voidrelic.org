@@ -1,0 +1,294 @@
+Date: Sat, 21 Nov 2026 06:19:48 +0000
+From: voidrelic research <researcher@voidrelic.org>
+To: security@vast.ai
+Cc: jake@vast.ai
+Subject: Re: URGENT: 90-Day Disclosure Deadline Active - Critical IDOR Report
+   Status Required
+Message-ID: <REDACTED-MSGID>
+In-Reply-To: <REDACTED-MSGID>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Dear Aida,
+
+Thank you for the table. We have reviewed it line by line against the
+submission.
+
+One item of record first. Your Vulnerability Disclosure Policy commits
+to initial
+triage and severity rating within five business days. That milestone fell on
+26 October 2026. The first per-entry disposition arrived on 20 November 2026.
+
+We are not raising it to score a point. We are raising it because the
+table below
+is the first substantive output of a process that was due in October.
+
+Now the classifications. Of the seventeen, we contest fourteen and accept thr=
+ee
+(0010, 0012, 0017). We are not asking you to re-open a debate about taxonomy.=
+ We
+are asking you to reconcile the statements below with facts your own team hol=
+ds.
+
+A. 0022, 0003, 0006 - all disposed as "depends on user-controlled
+   configuration."
+
+   0022: on one host, we rented two containers. Container B at
+172.17.0.3 reached
+   container A at 172.17.0.2:1111 and received 200. 172.17.0.0/16 is the Dock=
+er
+   default bridge; no bridge configuration was applied. Both
+containers were ours,
+   and no third-party container was observed on that bridge. The question is
+   therefore narrower than the disposition suggests: what in the
+platform's design
+   prevents a third party's container from appearing at 172.17.0.x on the same
+   host? We note the limit of what was proven: no cross-tenant access was
+   demonstrated. What is demonstrated is that the isolation boundary is absen=
+t,
+   and that the only thing standing between two renters on the same host is t=
+he
+   Docker bridge's default behaviour.
+
+   0003: with the template's own ENABLE_AUTH=3Dfalse, the mapped Jupyter port
+   returned 200 on /lab, /tree, /api/status, /api/kernels and /api/sessions
+   without credentials. Jupyter runs with --allow-root and an empty token
+   provider.
+
+   0006: under the same template condition, POST
+/capabilities/provision accepted
+   an anonymous request and the instance installed the specified package.
+
+   For all three the condition is set by the template, not by the renter at r=
+un
+   time. Our question is not whether a renter can change those values
+- we assume
+   they can. It is whether a template author should be able to set them for an
+   instance they do not own.
+
+B. 0016 - "concerns publicly accessible information."
+
+One anonymous request returns 173,747 template entries. 581 of them contain a
+non-empty string in the password field, drawn from 18 distinct values shared =
+by
+574 authors. We did not authenticate with any of them, so we call them
+credential-shaped, not verified credentials. Accessibility and content are
+different properties: a document being readable does not make the strings ins=
+ide
+it public. Please confirm whether those 581 entries are intended to be
+readable by
+anyone, and whether the values in them require rotation.
+
+C. 0001 and 0002 - "concerns a third-party host-managed service account."
+
+From inside a tenant container, sts.get_caller_identity() returned the host
+instance's caller identity, and 169.254.169.254 issued the host VM's
+service-account token. That token was used to list project names and
+bucket names
+only; no object was read, no content was retrieved, and the credential was not
+retained. We are not disputing who owns the account. We are asking whether a
+tenant container reaching it is intended.
+
+D. 0019 - "identified as a potential security-hardening improvement."
+
+A boot script writes the container's environment into /etc/environment with m=
+ode
+0644. We accept that inside a single-tenant container, environment visibility=
+ is
+not by itself a boundary. The finding is about the file: written on every boo=
+t,
+world-readable, persisting across stop and start and inside volumes.
+Please state
+whether mode 0644 is intended.
+
+E. 0038 - "Template-defined configuration and startup behavior are consistent
+with the platform's intended container execution model."
+
+The submission records 37 creator-controlled environment names that reach code
+execution, filesystem writes, path control or authentication toggles as root
+inside the instance; six were reproduced, including root execution and real
+system-path writes on the official image. The report states the effect as root
+inside every renter instance that uses the template. If this is the intended
+model, please state whether a renter is informed of it when selecting
+a template.
+
+F. 0005 and 0021 - both disposed as "Duplicate: overlaps with
+previously assessed
+configuration-related findings."
+
+The subject is named by category, not by identifier. Please name the specific
+prior finding each overlaps with, by identifier. The two are also not
+restatements
+of each other: 0005 concerns ENABLE_AUTH=3Dfalse opening an instance portal t=
+o the
+internet; 0021 concerns the control-plane schema and privileged routes remain=
+ing
+anonymously reachable when a template disables portal authentication.
+
+G. 0007 - "assessed within the existing permission model."
+
+The submission records three verification points across the entire install ch=
+ain
+(the daemon tarball, runc.<arch> and runsc.deb, each an embedded pin), two RSA
+private keys and an expired self-signed client certificate for
+CN=3Dkaalia.vast.ai inside the anonymously readable daemon_304.tar.gz, and
+install-time execution of a remote script as root with no hashing. A permissi=
+on
+model governs who may act. It does not govern whether a package is
+what it claims
+to be. Please state which of the three verification points is intended
+to detect a
+substituted tarball.
+
+H. 0008 - "concerns third-party template content."
+
+Of 100,000 public templates, 5,436 (5.44%) carry a
+remote-fetch-and-execute form at
+instance start-up, and 2,349 (2.35%) hard-code a credential-shaped literal
+(pattern-matched, not individually verified). The templates are third-party
+authored; the catalogue that serves them anonymously is not.
+
+I. 0011 - "concerns user-managed external references."
+
+A sweep of 174,165 templates extracted 1,994 owner/repo references; 404 of th=
+ose
+repos were gone, and of those, 46 had an owner name that also returned
+404. We did
+not register any of them. What the registry showed is that the name
+was available;
+what it means is that a template pointing at it points at whoever registers it
+next. Please state whether templates are re-resolved and re-checked
+after publication.
+
+J. 0014 - "behavior is consistent with intended functionality."
+
+Registering with host_only:true grants machine_read and machine_write, and the
+resulting account can mint machines carrying their own api_key. The
+question is not
+whether those scopes are distinguishable elsewhere; it is why this registrati=
+on
+path grants them to an account that has not been through a host review.
+
+K. Duplicates and inherited dispositions.
+
+We accept 0010 as a re-scan of 0008, and we accept 0012 as a duplicate of 000=
+7:
+the submission names ./ssh_bouncer.pem inside 0007 itself, so 0012 describes =
+the
+same member of the same archive. For 0017 the table gives two values, "P4 -
+Acceptable Risk / P3 - Low"; please state which is final. None of these
+acceptances sets a precedent for the entries contested above.
+
+On duplicates. The submission contains 111 independent root causes across 276
+catalogued entries. Four of the seventeen Critical entries are disposed as
+duplicates; for two of them - 0005 and 0021 - the subject is unnamed. A
+de-duplication that does not name what it duplicates cannot be verified.
+
+The reward question.
+
+Your policy states that Vast.ai may, at its sole discretion, offer vulnerabil=
+ity
+bounties - monetary compensation - for high-value reports. You exercised that
+discretion in September for one validated finding. We are asking you to exerc=
+ise
+it for this submission.
+
+The figures are not ours to restate. They were delivered with the report on
+19 October, in the annex titled Valuation Basis, one month before any
+date in this
+letter was set:
+
+  - P1 entries are priced at USD 40,000 each. That is the published
+ceiling of the
+    Microsoft Azure Bounty Program for Remote Code Execution and Elevation of
+    Privilege - Critical, and the annex names it on its face.
+  - The fourteen entries contested above are P1 in the submitted
+report. Fourteen
+    at that price is USD 560,000.
+  - The same annex prices P4 at USD 700. Your table places all fourteen at P4=
+ at
+    most, which would come to USD 9,800 as an upper bound.
+
+The distance between USD 560,000 and USD 9,800 is the classification dispute,
+stated in the currency of the Valuation Basis annex. We are not asking you to
+accept our number. We ask that your response state, for each of the fourteen,=
+ a
+figure and its basis.
+
+The 259 entries that have received no disposition are still awaiting a date.
+
+The sequence, for the record.
+
+  19 October   submission delivered
+  20 October   receipt acknowledged
+  21 October   review "initiated"
+  22 October   we asked for an identifier, a per-entry disposition and a date
+  27 October   we set a deadline of 30 October and said we would escalate
+  31 October   escalation to the CEO, copied to security@
+   3 November "additional time is required"
+   4 November  we set a final deadline of 19 November
+   5 November "Yes, we intend to review and triage" (your words)
+  19 November  none of the three items received by 23:59 UTC
+  20 November  per-entry dispositions arrive
+
+One reading of that sequence is that nothing moves until a date is fixed. We =
+are
+not asking you to agree with the reading. We are asking whether you dispute a=
+ny
+of the eleven entries in it.
+
+What we need.
+
+A submission identifier, which we have requested since 22 October. A
+date for the
+remaining 259 entries. And for the fourteen entries contested above, either a
+determination with its basis or a statement that none is coming.
+
+We would like your response by 1 December 2026 so that your position can be
+reflected in the process record we will publish on 3 December. Later responses
+will still be read and appended as received after that date. This date is not
+linked to any other request in this message.
+
+What publishes on 3 December, and what does not.
+
+The 3 December 2026 publication is a process record: the dates on which things
+were submitted and answered, the numbers submitted, and the disposition assig=
+ned
+to each of the seventeen Critical entries, by label. It reproduces the
+disposition
+labels you issued - "P4 - Informational", "Duplicate", and so on. It does not
+reproduce your reasoning.
+
+It contains no finding. It does not describe a vulnerability, a location, a
+technique, or a remediation. It names no customer, no host, no address and no
+account. It carries no reproduction step, no request, no response, no credent=
+ial
+and no key material.
+
+Concretely, it says what happened and when. It does not say what is broken or
+where.
+
+The technical detail is a separate publication, scheduled for 17 January 2027,
+the ninetieth day after the submission date. It is a distinct
+document, published
+separately, and nothing in it is released earlier than that date.
+
+The 3 December record is not a vulnerability disclosure. It announces no defe=
+ct
+and describes no weakness. There is nothing in it for us to
+coordinate, and we are
+not asking you to agree to a date for it.
+
+Both publications exclude, equally: any credential, token or key material; any
+customer data; any hostname, address or account identifier; and any content
+retrieved from a system we were not entitled to reach. That exclusion is a
+condition of publication itself, not a promise about this letter.
+
+If a fix has shipped before either date, the affected material is
+dropped from the
+later publication. Confirmation is by our own re-test; if you hold a different
+view, state it in writing within five business days and it will be recorded.
+
+Regards,
+voidrelic research
