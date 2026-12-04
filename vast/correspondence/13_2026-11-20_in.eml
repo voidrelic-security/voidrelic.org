@@ -1,0 +1,161 @@
+Date: Sat, 21 Nov 2026 02:06:00 +0000
+From: Aida <security@vast.ai>
+To: voidrelic research <researcher@voidrelic.org>
+Subject: Re: URGENT: 90-Day Disclosure Deadline Active - Critical IDOR Report
+   Status Required
+Message-ID: <REDACTED-MSGID>
+In-Reply-To: <REDACTED-MSGID>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hi,
+
+We have completed our technical assessment of the 17 reports submitted as
+Critical. None was validated at that severity.
+
+The individual assessment results are provided below:
+Report ID Disposition Assessment Summary
+0001 P4 =E2=80=93 Informational Concerns a third-party host-managed service a=
+ccount
+0002 P4 =E2=80=93 Informational Concerns a third-party host-managed service a=
+ccount
+0003 P4 =E2=80=93 Acceptable Risk Reported behavior depends on user-controlled
+configuration
+0005 Duplicate Overlaps with previously assessed configuration-related
+findings
+0006 P4 =E2=80=93 Acceptable Risk Reported behavior depends on user-controlled
+configuration
+0007 P4 =E2=80=93 Acceptable Risk Assessed within the existing permission mod=
+el
+0008 P4 =E2=80=93 Informational Concerns third-party template content
+0010 Duplicate of 0008 Same underlying finding
+0011 P4 =E2=80=93 Informational Concerns user-managed external references
+0012 Duplicate of 0007 Same underlying finding
+0014 P4 =E2=80=93 Informational Behavior is consistent with intended function=
+ality
+0016 P4 =E2=80=93 Informational Reported behavior concerns publicly accessible
+information
+0017 P4 =E2=80=93 Acceptable Risk / P3 =E2=80=93 Low Separate components asse=
+ssed according
+to their demonstrated impact
+0019 P4 =E2=80=93 Informational Identified as a potential security-hardening
+improvement
+0021 Duplicate Overlaps with previously assessed configuration-related
+findings
+0022 P4 =E2=80=93 Informational Reported behavior depends on user-controlled
+configuration
+0038 P4 =E2=80=93 Informational (Expected Behavior) Template-defined configur=
+ation
+and startup behavior are consistent with the platform's intended container
+execution model
+
+These classifications reflect Vast.ai's independent technical assessment of
+the submitted reports.
+
+The remaining submissions will be evaluated through our risk-based review
+process.
+
+We acknowledge your proposed disclosure dates but have not agreed to them.
+Any applicable reward determination will be handled in accordance with our
+Vulnerability Disclosure Policy.
+
+Best regards,
+Vast.ai Security Team
+
+On Fri, Nov 20, 2026 at 4:38=E2=80=AFAM voidrelic research <researcher@voidre=
+lic.org> wrote:
+
+> Dear Aida,
+>
+> Your policy requires coordinated disclosure. This is that coordination, in
+> writing, before publication. It is not a request.
+>
+> On 5 November 2026 you wrote: "Yes, we intend to review and triage your
+> submission." Nothing has been triaged. The deadline of 19 November has
+> passed
+> with no identifier, no per-entry disposition and no date.
+>
+> Your policy sets three commitments. Twenty-four business days after
+> delivery:
+>
+>   - initial triage and severity rating within five business days: not met
+>   - status updates at least every 30 days: not met
+>   - Critical resolution within 30 days: not met
+>
+> A submission of 271 entries with reproduction records has been in your
+> hands
+> since 19 October. There is nothing further for us to provide. The only
+> thing
+> missing is your disposition.
+>
+> What has happened instead is this: you hold the entire product of our work
+> -
+> the findings, the reproduction records, the analysis - and you have given
+> back
+> four replies. The work is inside your systems. It is not inside your
+> process.
+> For a security team, that is the difference between receiving and using.
+>
+> We are not asking for gratitude and we are not asking for a discount on
+> our own
+> findings. We are stating the position of a research team whose work was
+> taken
+> in, acknowledged, and then left unprocessed for twenty-four business days.
+> That
+> is not a disagreement about severity. It is a disagreement about whether
+> our
+> work is worth reading at all.
+>
+> There are two ways this ends, and only one of them requires anything from
+> you.
+> If Vast.ai wants this resolved quietly, the work must be processed: an
+> identifier, a disposition, a date. If it does not, the record publishes on
+> 3 December 2026 and the technical detail publishes on 17 January 2027. We
+> are
+> prepared for either. We would rather not spend the next year explaining
+> why a
+> GPU cloud with Fortune 500 customers could not read a report it requested.
+>
+> Attached is the record we will publish on 3 December 2026.
+>
+> It quotes, with dates, your Vulnerability Disclosure Policy, your
+> compliance
+> article of 17 October 2024, your enterprise page, and your customer notice
+> of
+> 9 October 2026. It does not characterise any of them. It places them on one
+> page and lets the reader draw the conclusion.
+>
+> As of 20 November 2026, the compliance article stating a six-year track
+> record
+> with no major incidents remains published - 42 days after your own customer
+> notice of intrusion.
+>
+> The record contains no customer data, no credentials and no exploitation
+> steps.
+>
+> What it does not contain is the reproduction detail for the 271 entries.
+> It is
+> published on 17 January 2027, the ninetieth day after submission, unless a
+> per-entry disposition and a bounty determination are agreed before that
+> date.
+>
+> On payment: no demand has been made conditional on non-publication, and
+> none
+> will be. The bounty request of 19 October remains open under your policy.
+>
+> The record has two possible outcomes and you choose between them:
+>
+>   - a coordinated disclosure resolved with the vendor, if an identifier, a
+>     per-entry disposition for the 17 Critical entries, a date for the
+> remainder
+>     and a position on the bounty exist before 3 December 2026;
+>   - a record of a submission that was never triaged, if they do not.
+>
+> If more time is needed, state the date and the reason. A date without a
+> reason
+> will not move either publication date.
+>
+> Regards,
+> voidrelic research
+>
