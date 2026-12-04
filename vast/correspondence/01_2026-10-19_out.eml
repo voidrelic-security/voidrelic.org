@@ -1,0 +1,172 @@
+Date: Mon, 19 Oct 2026 00:04:34 +0000
+From: voidrelic research <researcher@voidrelic.org>
+To: Aida <security@vast.ai>
+Cc: Jake Cannell <jake@vast.ai>
+Subject: Re: URGENT: 90-Day Disclosure Deadline Active - Critical IDOR Report
+   Status Required
+Message-ID: <REDACTED-MSGID>
+In-Reply-To: <REDACTED-MSGID>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Aida,
+
+Thank you for your reply of 16 October. We have read it carefully and
+we are acting on it.
+
+What we are sending. Three files are attached.
+
+1. Vast_AI_Security_Assessment_2026-10.pdf (176 pp.) - the technical
+report: 276 catalogued entries, each with its identifier, severity
+tier, affected surface, reproduction steps, observed result and its
+own valuation figure.
+2. Vast_AI_Valuation_Basis.pdf (7 pp.) - the valuation method, the
+per-tier and per-root-cause totals, and the full 276-row table.
+3. Vast_AI_Redacted_Evidence.zip (110.2 KB) - the redacted underlying
+records for the 21 assessed entries, with README.txt and MANIFEST.csv
+carrying source and redacted SHA-256.
+
+Coverage within the report:
+
+- Thirteen of the 17 Critical entries carry live observation; four are
+established at source level.
+- Qualifications are stated in place rather than blurred:
+  - 0012 is a publication finding - the key is in the package; no
+authenticated session was completed;
+  - 0002 confirms token issuance and bucket listing, not content access;
+  - 0007 is a deep static audit of the update chain, with no
+end-to-end execution.
+- Across the 276 entries: 200 verified live and 71 confirmed at source
+level across the 271 entries in sections 3-5. Of the five catalogued
+entries in section 6b, four were triaged out of scope on 26 September
+and carry no new evidence, and one (VAST-0268) records a skipped
+regression test with a pending basis; none of the five is counted as a
+finding.
+
+Why this matters. The 17 Critical are not theoretical. From inside a
+rented container, a tenant can:
+
+- obtain the host's cloud credentials (0001, 0002);
+- reach a second container we rented on the same host unauthenticated
+and retrieve our own attacker container's log archive over that same
+path, proving the tenant boundary is permeable (0022);
+- reach an unauthenticated root control plane (0003, 0006, 0021).
+
+In addition: a private key ships inside your public distribution
+package (0012), and a single unauthenticated request returns the
+entire template catalogue - 173,747 entries - including 581 templates
+whose registry password comes back in cleartext, 18 distinct passwords
+across 574 authors (0016).
+
+On your three conditions.
+
+1. No complete third-party credential value is reproduced in this submission.
+   - Credential values, passwords, wallet recovery phrases, e-mail
+addresses, host addresses and any third-party account identifier that
+is not already public are masked as <REDACTED>.
+   - Where a third-party observation is described, it is described in
+prose with the values removed.
+   - Where a count appears, it is a count of entries or of distinct
+values, as stated in the entry itself - never a reproduction of any
+value.
+   - Publicly resolvable identifiers that do appear - registry paths,
+package names, domain names, and public template / creator IDs from
+the template API - are cited because they are already public and are
+part of the reproduction itself; citing them creates no new access.
+2. No additional testing. Understood, and already the case. Our last
+request to any Vast.ai system was on 5 October 2026. The report is
+compiled entirely from stored evidence. We have not re-validated any
+credential, and we will not.
+3. Submission via the security reporting address. This message goes to
+that address, and the attachment is submitted through it.
+
+I am copying your CEO for visibility only; technical coordination
+remains with your team.
+
+What the attachments contain. Beyond the per-entry detail: the rating
+criteria used, a priority section covering the Critical entries, a
+root-cause grouping, a mapping of these findings to the SOC 2 trust
+services criteria your own public statements cover, verification notes
+(6a), the entries that are not counted as findings (6b), abuse
+observations kept out of the security totals (6c), and an evidence
+manifest for the 21 assessed entries (7a).
+
+On valuation. All 276 entries are individually priced; 139 carry a
+figure and 137 carry $0. The total is USD 1,367,500:
+
+- Critical - 16 priced entries x USD 40,000 = USD 640,000
+- High - 48 priced entries x USD 12,000 = USD 576,000
+- Medium - 55 priced entries x USD 2,500 = USD 137,500
+- Low - 20 priced entries x USD 700 = USD 14,000
+
+Every figure is the published rate for its severity tier (Valuation
+Basis A.1: Microsoft Azure Bounty Program: RCE Critical $40,000,
+Information-Disclosure Critical $12,000; cloud-programme P3 and P4
+band tops $2,500 and $700). The total is the sum of those four lines
+and can be recomputed from them. 111 lead entries carry USD 1,018,100
+and the remaining 165 carry USD 349,400. One entry, VAST-0062, is
+priced at USD 0: our own test found the tenant-side isolation held, so
+it is recorded as a conditional amplifier with no independent price.
+
+One exclusion, for consistency. We have not included the invoices
+access-control report. Vast awarded USD 3,000 for that report and
+confirmed the findings closed, as recorded in your messages of 25 and
+30 September 2026; it is settled, we are not reopening it, and it is
+not part of this submission.
+
+What we are asking for. This submission contains the reproduction
+steps and the observed output for 271 entries in sections 3-5 - except
+six source-level entries whose reproduction is stated as not
+expressible as a discrete request - and the redacted underlying
+records for the 21 assessed entries. Raw records for other entries can
+be supplied if your process requires them. Your published VDP commits
+to initial triage and severity rating within 5 business days; we ask
+that triage start on that clock - which puts your first reply at
+Friday 23 October 2026 - and that validation and settlement proceed in
+the same process rather than in a second round. The figure above is
+the amount requested, and disclosure timing is set out at the end of
+this message.
+
+For the record.
+
+- On credential material encountered in template metadata. One request
+returned registry password fields in cleartext; we recorded form,
+length and a truncated digest only, did not use or validate any of the
+values, and did not download the underlying objects. The follow-up
+pass counted shapes rather than reading content. No third-party
+credential was exercised against any service.
+- Every entry labelled live carries a recorded request and response.
+Three further items are qualified in place and are not presented as
+end-to-end reproductions: 0002 confirms token issuance and bucket
+listing, not content access; 0007 is a static audit of a live-fetched
+update chain; and 0012 is a publication finding where no authenticated
+session was completed. Entries confirmed at source level or still
+pending are labelled as such in the entry. Where an account was
+required it was a test account we provisioned.
+- We did not log into or modify any third-party customer account or
+workload, and no third-party credential was used against a third-party
+service. Where reachability across the host docker bridge was tested
+(0013), only status codes, response headers and the
+framework-generated 404 body (207 B) were read from the responding
+ports; no tenant content, file or authenticated data was retrieved,
+and no tenant was logged into or modified. Vast-owned host credentials
+were used only to the minimum extent needed to confirm impact - STS
+GetCallerIdentity and read-only bucket and object-name enumeration; no
+object contents were downloaded. No complete credential value is
+reproduced in this submission and none has been transmitted to any
+third party.
+- Nothing has been published, and no third-party record or data has
+been transmitted to any other party.
+- No request has been made to any Vast.ai production system since 5
+October 2026.
+
+Best regards,
+
+voidrelic
+
+On the deadline. We are not publishing anything now, and we will not
+publish before a 90-day coordinated-disclosure window running from the
+date of this message. If remediation is underway when that window
+ends, we will extend it. The earlier correspondence framed this point
+differently; this paragraph replaces it.
