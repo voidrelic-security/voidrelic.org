@@ -1,0 +1,85 @@
+Date: Fri, 20 Nov 2026 12:38:28 +0000
+From: voidrelic research <researcher@voidrelic.org>
+To: security@vast.ai
+Cc: jake@vast.ai
+Subject: Re: URGENT: 90-Day Disclosure Deadline Active - Critical IDOR Report
+   Status Required
+Message-ID: <REDACTED-MSGID>
+In-Reply-To: <REDACTED-MSGID>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Dear Aida,
+
+Your policy requires coordinated disclosure. This is that coordination, in
+writing, before publication. It is not a request.
+
+On 5 November 2026 you wrote: "Yes, we intend to review and triage your
+submission." Nothing has been triaged. The deadline of 19 November has passed
+with no identifier, no per-entry disposition and no date.
+
+Your policy sets three commitments. Twenty-four business days after delivery:
+
+  - initial triage and severity rating within five business days: not met
+  - status updates at least every 30 days: not met
+  - Critical resolution within 30 days: not met
+
+A submission of 271 entries with reproduction records has been in your hands
+since 19 October. There is nothing further for us to provide. The only thing
+missing is your disposition.
+
+What has happened instead is this: you hold the entire product of our work -
+the findings, the reproduction records, the analysis - and you have given back
+four replies. The work is inside your systems. It is not inside your process.
+For a security team, that is the difference between receiving and using.
+
+We are not asking for gratitude and we are not asking for a discount on our o=
+wn
+findings. We are stating the position of a research team whose work was taken
+in, acknowledged, and then left unprocessed for twenty-four business days. Th=
+at
+is not a disagreement about severity. It is a disagreement about whether our
+work is worth reading at all.
+
+There are two ways this ends, and only one of them requires anything from you.
+If Vast.ai wants this resolved quietly, the work must be processed: an
+identifier, a disposition, a date. If it does not, the record publishes on
+3 December 2026 and the technical detail publishes on 17 January 2027. We are
+prepared for either. We would rather not spend the next year explaining why a
+GPU cloud with Fortune 500 customers could not read a report it requested.
+
+Attached is the record we will publish on 3 December 2026.
+
+It quotes, with dates, your Vulnerability Disclosure Policy, your compliance
+article of 17 October 2024, your enterprise page, and your customer notice of
+9 October 2026. It does not characterise any of them. It places them on one
+page and lets the reader draw the conclusion.
+
+As of 20 November 2026, the compliance article stating a six-year track record
+with no major incidents remains published - 42 days after your own customer
+notice of intrusion.
+
+The record contains no customer data, no credentials and no exploitation step=
+s.
+
+What it does not contain is the reproduction detail for the 271 entries. It is
+published on 17 January 2027, the ninetieth day after submission, unless a
+per-entry disposition and a bounty determination are agreed before that date.
+
+On payment: no demand has been made conditional on non-publication, and none
+will be. The bounty request of 19 October remains open under your policy.
+
+The record has two possible outcomes and you choose between them:
+
+  - a coordinated disclosure resolved with the vendor, if an identifier, a
+    per-entry disposition for the 17 Critical entries, a date for the remaind=
+er
+    and a position on the bounty exist before 3 December 2026;
+  - a record of a submission that was never triaged, if they do not.
+
+If more time is needed, state the date and the reason. A date without a reason
+will not move either publication date.
+
+Regards,
+voidrelic research
