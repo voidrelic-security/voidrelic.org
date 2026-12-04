@@ -1,0 +1,27 @@
+Date: Wed, 21 Oct 2026 22:45:39 +0000
+From: voidrelic research <researcher@voidrelic.org>
+To: security@vast.ai
+Subject: Re: URGENT: 90-Day Disclosure Deadline Active - Critical IDOR Report
+   Status Required
+Message-ID: <REDACTED-MSGID>
+In-Reply-To: <REDACTED-MSGID>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Aida,
+
+Thank you for the update and for starting the review.
+
+To align with your process, could you confirm three points:
+
+1. the identifier assigned to this submission;
+2. the date by which you expect to complete technical validation and
+issue per-entry severity ratings;
+3. whether the 17 Critical entries can be reported first, given that
+you are prioritising by potential security impact.
+
+If no date is fixed yet, a provisional target is enough - we will work to it.
+
+Regards,
+voidrelic
