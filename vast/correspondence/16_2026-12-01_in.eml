@@ -1,0 +1,131 @@
+Date: Tue, 01 Dec 2026 19:41:16 +0000
+From: Aida <security@vast.ai>
+To: voidrelic research <researcher@voidrelic.org>
+Subject: Re: URGENT: 90-Day Disclosure Deadline Active - Critical IDOR Report
+ Status Required
+Message-ID: <REDACTED-MSGID>
+In-Reply-To: <REDACTED-MSGID>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hi,
+
+The previously communicated assessments remain unchanged. The remaining
+submissions are under review.
+
+Vast.ai independently determines its assessment priorities based on
+security risk and potential impact. We have not agreed to the proposed
+review or disclosure deadlines.
+
+As outlined in our Vulnerability Disclosure Policy, monetary rewards are
+discretionary and are not guaranteed.
+
+We will provide further updates in accordance with our Vulnerability
+Disclosure Policy.
+
+Best regards,
+Vast.ai Security Team
+
+On Tue, Dec 1, 2026 at 6:18=E2=80=AFAM voidrelic research <researcher@voidrel=
+ic.org> wrote:
+
+> Dear Aida,
+>
+> Four points.
+>
+> First, the date. The process record publishes on 4 December 2026 at
+> 14:00 UTC, at
+> disclosure.voidrelic.org/vast. The address is reserved for that date
+> and begins to
+> resolve at that hour; it does not resolve before it, and nothing is
+> published there
+> ahead of it. This is a scheduling change on our side. It is not a response
+> to
+> anything you have said.
+>
+> Second, an item of record, because we wrote it and we are held to it. On
+> 21 October 2026 we wrote: "Nothing will be published while your process is
+> running." We meant what that sentence says. We are therefore stating
+> plainly what
+> we take "running" to mean, so that there is no argument about it
+> later: a process
+> that is moving, and that has given a date for its next output.
+>
+> Your message of 20 November 2026 states that your technical assessment of
+> the
+> seventeen Critical entries is complete and that none was validated at that
+> severity. We do not accept that conclusion, and on 21 November 2026 we
+> set out why,
+> entry by entry, for fourteen of the seventeen. That letter has not
+> been answered.
+>
+> So the position is this. The seventeen have labels; not one of them has
+> been
+> resolved, because the fourteen are contested and the basis for the contest
+> has
+> gone unanswered. The remaining 259 have neither a label nor a date.
+> Nothing has
+> moved since 20 November, and no date has been given for anything. On
+> that reading
+> the process is not running; it is stopped - not because we dislike the
+> outcome,
+> but because there has been no movement and no date.
+>
+> A date for the remaining 259 changes what the record says about your
+> process: that
+> the review is in progress, and that a date has been given. The record will
+> state
+> what you did and what you did not do.
+>
+> Third, what the record contains. We described it in the messages of 20
+> November
+> and 21 November, and again on 4 November. Together those are the complete
+> list,
+> and the record contains nothing outside it:
+>
+>   - the submission date, the entry counts, and the severity distribution as
+>     submitted, with the three areas the entries fall into;
+>   - the correspondence itself: all fourteen messages, redacted, in the
+> repository;
+>   - the dates on which things were submitted and answered;
+>   - the disposition assigned to each of the seventeen Critical
+> entries, by label,
+>     as you issued them, and the fact that fourteen of those dispositions
+> are
+>     contested and the contest is unanswered;
+>   - the remediation status as known to us, which is that no fix has been
+>     confirmed to the reporter for any entry;
+>   - and, quoted with dates and not characterised, your Vulnerability
+> Disclosure
+>     Policy, your compliance article of October 2024, your enterprise page,
+> and
+>     your customer notice of 9 October 2026.
+>
+> What it does not contain: no customer data, no credentials, no
+> exploitation steps,
+> no reproduction detail, and no description of any finding's location
+> or mechanism.
+> The reproduction detail for the 271 entries is not in this record.
+>
+> Fourth, the bounty question. This is separate from the date and from the
+> record,
+> and it is the part we are still waiting on. Our request of 19 October
+> stands, and
+> so does the question we put on 21 November: for each of the fourteen
+> contested
+> entries, a figure and its basis. No figure has been stated, and that
+> figure is not
+> fixed - we are open to discussing it. If no bounty will be paid, we would
+> rather
+> have that in writing than infer it from silence.
+>
+> The technical detail remains scheduled for 17 January 2027, the ninetieth
+> day
+> after submission.
+>
+> Regards,
+> voidrelic research
+>
+>
+>
