@@ -1,0 +1,49 @@
+Date: Sat, 31 Oct 2026 07:03:52 +0000
+From: voidrelic research <researcher@voidrelic.org>
+To: Jake Cannell <jake@vast.ai>
+Cc: Aida <security@vast.ai>
+Subject: Vulnerability disclosure - no triage result after the published  
+ 5-business-day window (ref: security@ thread)
+Message-ID: <REDACTED-MSGID>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Jake,
+
+On 19 October I submitted a security report to security@vast.ai. Your
+published VDP commits to initial triage and severity rating within
+five business days; that milestone fell on 23 October.
+
+The submission contains 276 catalogued entries, of which 17 are
+Critical, in three areas: tenant isolation, host cloud credentials,
+and distribution-chain integrity.
+
+No ticket identifier, no per-entry severity ratings and no date have
+been provided. The deadline set in my message of 27 October - 30
+October, 23:59 Pacific time - has passed, and we have not heard back.
+
+I am writing to you directly because the security channel has not
+produced a result within its own published timeframe. The full thread
+is under the subject "URGENT: 90-Day Disclosure Deadline Active -
+Critical IDOR Report Status Required".
+
+Please provide either:
+
+- a date for the per-entry triage result, and the contact for the
+person accountable for the disclosure process - head of security or
+compliance lead; or
+- a statement that the submission will not be triaged, so that we can
+record it and stop asking.
+
+To be clear about our position: we are not looking for publicity, and
+we have no interest in damaging your company. We would prefer a
+cooperative outcome - a triaged report, remediation where it is
+needed, and a bounty determination under your own policy. That outcome
+is worth more to us than a public argument.
+
+Either answer works for us - I would simply ask that we receive one,
+so that this does not stay open indefinitely.
+
+Kind regards,
+voidrelic
