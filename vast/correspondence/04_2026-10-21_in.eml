@@ -1,0 +1,78 @@
+Date: Wed, 21 Oct 2026 21:57:16 +0000
+From: Aida <security@vast.ai>
+To: voidrelic research <researcher@voidrelic.org>
+Subject: Re: URGENT: 90-Day Disclosure Deadline Active - Critical IDOR Report
+   Status Required
+Message-ID: <REDACTED-MSGID>
+In-Reply-To: <REDACTED-MSGID>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hi,
+
+Thank you for providing the evidence files individually.
+
+We have received the materials and initiated our review.
+
+Given the volume of the submission, additional time will be required to
+complete technical validation and determine individual severity
+classifications.
+
+We will prioritize the reported findings based on potential security
+impact.
+
+We will continue to provide status updates in accordance with our
+Vulnerability Disclosure Policy.
+
+Best regards,
+Vast.ai Security Team
+
+On Tue, Oct 20, 2026 at 9:14=E2=80=AFAM voidrelic research <researcher@voidre=
+lic.org> wrote:
+
+> Dear Aida,
+>
+> Thank you for confirming receipt. Three points in reply.
+>
+> 1. Evidence in individual files, no archive. No ZIP is attached and
+> none will be sent. The 23 files are attached separately, each in one
+> of the formats you listed =E2=80=94 Markdown (15), JSON (6) and plain text
+> (2). There are no executables, no CSV, and no live credentials.
+> `MANIFEST.md` carries the source and redacted SHA-256 for each file;
+> `README.txt` records what was redacted and why. If a single message is
+> too large for your gateway, tell me which files to send first and I
+> will send the rest in a second message =E2=80=94 still as individual files.
+>
+> 2. Testing and data status. No new data has been collected since 5
+> October 2026, and none will be. What the evidence retains is the
+> minimum needed to demonstrate each finding =E2=80=94 redacted metadata and
+> response excerpts =E2=80=94 stored offline, not used, not shared and not
+> published. We did not access any customer workload or content, and no
+> wallet recovery phrase or payment material was collected.
+>
+> 3. Triage. Your VDP commits to initial triage and severity rating
+> within five business days. The submission was sent on 19 October 2026,
+> which places that milestone on Friday 23 October 2026. To keep the
+> process on one track, we ask for:
+>
+> - confirmation that triage has started, and the identifier your team
+> assigns to this submission;
+> - the per-entry severity classification your process produces (the
+> report's own tiers are ours, not yours);
+> - an indication of which entries your team intends to remediate, and
+> on what timeline.
+>
+> On validation: we understand that Vast.ai has not yet validated the
+> findings. Each entry states whether it was observed live or
+> established at source level, so your reviewers can reproduce or reject
+> it individually. We ask that your conclusions and severity ratings be
+> given per entry, so that the validated list and its total can be built
+> from them. Once your ratings exist, we are willing to negotiate per
+> entry against them.
+>
+> Nothing will be published while your process is running.
+>
+> Best regards,
+> voidrelic
+>
