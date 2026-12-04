@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vast.ai: a 276-entry security report, 46 days, and a per-entry disposition</title>
+<meta name="description" content="A record of a 276-entry security submission delivered to Vast.ai on 2026-10-19, the correspondence that followed, and the per-entry dispositions as issued.">
+<meta name="robots" content="index,follow">
+<meta name="keywords" content="vast.ai security, vast.ai vulnerability, vast.ai breach, vast.ai disclosure, vast.ai bounty, GPU cloud security, GPU marketplace vulnerability, tenant isolation, container escape, disclosure record, security research, coordinated disclosure, vulnerability disclosure policy">
+<link rel="canonical" href="https://disclosure.voidrelic.org/vast/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://disclosure.voidrelic.org/vast/">
+<meta property="og:title" content="Vast.ai: 276-entry security report, 46 days, per-entry disposition">
+<meta property="og:description" content="A disclosure record. No attack technique, no customer data, no credentials, no reproduction steps.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Vast.ai: 276-entry security report, 46 days, per-entry disposition">
+<meta name="twitter:description" content="A disclosure record. No attack technique, no customer data, no credentials, no reproduction steps.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle","headline":"Vast.ai: a 276-entry security report, 46 days, and a per-entry disposition","description":"A record of 276 security findings submitted to Vast.ai on 19 October 2026: 17 Critical, per-entry dispositions on day 32, no fix confirmed as of day 46.","datePublished":"2026-12-04T14:00:00Z","dateModified":"2026-12-04T14:00:00Z","inLanguage":"en","author":{"@type":"Organization","name":"voidrelic research","email":"security@voidrelic.org"},"publisher":{"@type":"Organization","name":"voidrelic research"},"about":{"@type":"Organization","name":"Vast.ai","description":"GPU cloud computing marketplace"},"keywords":"vast.ai security, vast.ai vulnerability, GPU cloud security, disclosure record, tenant isolation"}</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"voidrelic research","item":"https://voidrelic.org/"},{"@type":"ListItem","position":2,"name":"Disclosure records","item":"https://disclosure.voidrelic.org/"},{"@type":"ListItem","position":3,"name":"Vast.ai — 276-entry disclosure record","item":"https://disclosure.voidrelic.org/vast/"}]}</script>
+<style>
+:root{--fg:#1a1a1a;--bg:#fff;--mute:#666;--line:#e2e2e2;--accent:#8b2020;--code:#f4f4f4}
+@media(prefers-color-scheme:dark){:root{--fg:#e8e8e8;--bg:#141414;--mute:#999;--line:#2e2e2e;--accent:#e07a7a;--code:#1e1e1e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);
+ font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+ -webkit-text-size-adjust:100%}
+main{max-width:780px;margin:0 auto;padding:56px 22px 96px}
+h1{font-size:1.72rem;line-height:1.28;margin:0 0 .5rem;letter-spacing:-.015em}
+h2{font-size:1.16rem;margin:2.4em 0 .6em;padding-top:.9em;border-top:1px solid var(--line)}
+h3{font-size:1.02rem;margin:1.6em 0 .4em}
+p{margin:0 0 1.05em}
+strong{font-weight:640}
+code{background:var(--code);padding:.13em .38em;border-radius:3px;
+ font:.875em/1.5 ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;word-break:break-all}
+pre{background:var(--code);padding:15px 17px;border-radius:6px;overflow-x:auto;margin:0 0 1.3em;
+ border:1px solid var(--line)}
+pre code{background:none;padding:0;font-size:.84em;line-height:1.62;word-break:normal}
+blockquote{margin:0 0 1.2em;padding:.15em 0 .15em 1em;border-left:3px solid var(--line);color:var(--mute)}
+blockquote p{display:inline}
+table{border-collapse:collapse;width:100%;margin:0 0 1.5em;font-size:.9rem;display:block;overflow-x:auto}
+th,td{text-align:left;padding:7px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:640;border-bottom:2px solid var(--line);white-space:nowrap}
+td code{font-size:.82em}
+ul{margin:0 0 1.2em;padding-left:1.25em}
+li{margin:.3em 0}
+hr{border:0;border-top:1px solid var(--line);margin:2.6em 0}
+a{color:var(--accent)}
+footer{margin-top:4em;padding-top:1.4em;border-top:1px solid var(--line);
+ color:var(--mute);font-size:.85rem}
+</style>
+</head>
+<body>
+<main>
+<h1>Vast.ai: a 276-entry security report, 46 days, and a per-entry disposition — a disclosure record</h1>
+<p><strong>Published:</strong> 2026-12-04 <strong>Author:</strong> voidrelic research <strong>Contact:</strong> security@voidrelic.org <strong>Technical advisory:</strong> scheduled for 2027-01-17</p>
+<h2>Summary</h2>
+<p>On 19 October 2026 we submitted a security assessment to Vast.ai covering <strong>276 catalogued entries</strong> — <strong>111 independent root causes</strong>, <strong>17 rated Critical</strong> — in three areas: <strong>tenant isolation, host cloud credentials, and distribution-chain integrity</strong>. Of the 276, <strong>271 entries carry reproduction records</strong>; 5 are listed in the report's §6b and are not counted as findings.</p>
+<p>Vast.ai's published Vulnerability Disclosure Policy commits to initial triage and severity rating <strong>within five business days</strong>. That milestone fell on <strong>26 October 2026</strong>.</p>
+<p>The first per-entry disposition arrived on <strong>20 November 2026</strong>, as a table covering the 17 Critical entries. It assigned every one of them to P4 or to Duplicate. No entry was validated at Critical.</p>
+<p>This page records what was submitted, what Vast.ai returned, and what remains outstanding. It contains <strong>no customer data, no credentials, and no step-by-step exploitation of open items.</strong></p>
+<h2>What was submitted</h2>
+<table>
+<thead><tr><th>Item</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Submission date</td><td>2026-10-19</td></tr>
+<tr><td>Catalogued entries</td><td>276 (271 with reproduction records)</td></tr>
+<tr><td>Independent root causes</td><td>111</td></tr>
+<tr><td>Critical / High / Medium / Low</td><td>17 / 57 / 90 / 112</td></tr>
+<tr><td>Redacted evidence</td><td>21 files covering the 21 assessed entries (17 Critical + 4 High)</td></tr>
+<tr><td>Areas</td><td>tenant isolation · host cloud credentials · distribution-chain integrity</td></tr>
+<tr><td>Report SHA-256</td><td><code>40996f648591b270151567fd1425f8df4b1cc19e2310c64ac14d58d12653feee</code></td></tr>
+<tr><td>Valuation annex SHA-256</td><td><code>b97f7d3574dc7bfa15dbb85ad39baa5ac4a3c195b70448df1f8fdc00905dd384</code></td></tr>
+</tbody>
+</table>
+<h2>Timeline</h2>
+<table>
+<thead><tr><th>Date</th><th>Event</th></tr></thead>
+<tbody>
+<tr><td>2026-10-09</td><td>Vast.ai notifies customers of a fleet intrusion (exposure window 2026-09-30 12:40 – 10-02 16:43 UTC)</td></tr>
+<tr><td>2026-10-19</td><td>This submission delivered (report + valuation annex + redacted evidence)</td></tr>
+<tr><td>2026-10-20</td><td>Vast.ai acknowledges receipt</td></tr>
+<tr><td>2026-10-21</td><td>Vast.ai states review initiated</td></tr>
+<tr><td>2026-10-22</td><td>We request an identifier, per-entry ratings, and a date</td></tr>
+<tr><td>2026-10-26</td><td>Five-business-day triage milestone passes</td></tr>
+<tr><td>2026-10-27</td><td>Follow-up; deadline set for 2026-10-30</td></tr>
+<tr><td>2026-10-31</td><td>Escalation to the CEO, copied to security@</td></tr>
+<tr><td>2026-11-03</td><td>Vast.ai restates that additional time is required</td></tr>
+<tr><td>2026-11-04</td><td>We set a final deadline of 19 November 2026</td></tr>
+<tr><td>2026-11-05</td><td>Vast.ai confirms it intends to review and triage</td></tr>
+<tr><td>2026-11-19</td><td>Deadline passes; no identifier, no disposition, no date received</td></tr>
+<tr><td>2026-11-20</td><td>Per-entry disposition for the 17 Critical entries arrives (32nd day after submission)</td></tr>
+<tr><td>2026-11-21</td><td>We contest 14 of the 17 and accept 3</td></tr>
+<tr><td>2026-12-01</td><td>Date by which we asked Vast.ai to respond</td></tr>
+<tr><td>2026-12-04</td><td>This page published</td></tr>
+<tr><td>2027-01-17</td><td>Technical advisory scheduled (ninetieth day after submission)</td></tr>
+</tbody>
+</table>
+<h2>What Vast.ai said (verbatim)</h2>
+<p><strong>2026-10-20</strong></p>
+<blockquote>"We have received your submission and will review the reported findings in accordance with our Vulnerability Disclosure Policy. At this stage, the reported findings have not been independently validated or assigned severity classifications by Vast.ai."</blockquote>
+<p><strong>2026-10-21</strong></p>
+<blockquote>"We have received the materials and initiated our review. Given the volume of the submission, additional time will be required to complete technical validation and determine individual severity classifications."</blockquote>
+<p><strong>2026-11-03</strong></p>
+<blockquote>"Due to the volume and complexity of the submission, additional time is required to review and independently validate the findings."</blockquote>
+<p>&gt;</p>
+<blockquote>"Reporter-proposed deadlines do not constitute agreed disclosure timelines or alter our validation process."</blockquote>
+<p><strong>2026-11-05</strong></p>
+<blockquote>"Yes, we intend to review and triage your submission. The review is ongoing."</blockquote>
+<p><strong>2026-11-20</strong></p>
+<blockquote>"We have completed our technical assessment of the 17 reports submitted as Critical. None was validated at that severity."</blockquote>
+<blockquote>"The remaining submissions will be evaluated through our risk-based review process."</blockquote>
+<blockquote>"We acknowledge your proposed disclosure dates but have not agreed to them."</blockquote>
+<blockquote>"Any applicable reward determination will be handled in accordance with our Vulnerability Disclosure Policy."</blockquote>
+<h2>The per-entry dispositions, as issued</h2>
+<p>The labels below are reproduced exactly as Vast.ai wrote them. The assessment summaries that accompanied each label are not reproduced.</p>
+<table>
+<thead><tr><th>Entry</th><th>Disposition</th></tr></thead>
+<tbody>
+<tr><td>VAST-0001</td><td>P4 – Informational</td></tr>
+<tr><td>VAST-0002</td><td>P4 – Informational</td></tr>
+<tr><td>VAST-0003</td><td>P4 – Acceptable Risk</td></tr>
+<tr><td>VAST-0005</td><td>Duplicate</td></tr>
+<tr><td>VAST-0006</td><td>P4 – Acceptable Risk</td></tr>
+<tr><td>VAST-0007</td><td>P4 – Acceptable Risk</td></tr>
+<tr><td>VAST-0008</td><td>P4 – Informational</td></tr>
+<tr><td>VAST-0010</td><td>Duplicate of 0008</td></tr>
+<tr><td>VAST-0011</td><td>P4 – Informational</td></tr>
+<tr><td>VAST-0012</td><td>Duplicate of 0007</td></tr>
+<tr><td>VAST-0014</td><td>P4 – Informational</td></tr>
+<tr><td>VAST-0016</td><td>P4 – Informational</td></tr>
+<tr><td>VAST-0017</td><td>P4 – Acceptable Risk / P3 – Low</td></tr>
+<tr><td>VAST-0019</td><td>P4 – Informational</td></tr>
+<tr><td>VAST-0021</td><td>Duplicate</td></tr>
+<tr><td>VAST-0022</td><td>P4 – Informational</td></tr>
+<tr><td>VAST-0038</td><td>P4 – Informational (Expected Behavior)</td></tr>
+</tbody>
+</table>
+<p>Totals: 0 validated at Critical; 9 at P4 – Informational; 3 at P4 – Acceptable Risk; 1 at P4 – Acceptable Risk with an additional P3 – Low value; 4 at Duplicate. Nine plus three plus one plus four is seventeen.</p>
+<h2>What we raised in response</h2>
+<p>On 21 November 2026 we wrote to Vast.ai contesting 14 of the 17 dispositions and accepting 3 (0010, 0012, 0017). The grounds are recorded in that letter and are not restated here. The substantive points were factual questions about the mechanism of each finding, not a disagreement about the labels.</p>
+<p>We asked for three things: a submission identifier, a date for the remaining 259 entries, and for each of the 14 contested entries either a determination with its basis or a statement that none is coming.</p>
+<h2>The reply of 1 December 2026</h2>
+<p>On 1 December 2026 we wrote once more, setting out what the record would say depending on whether a date was given. Within two minutes an automated ticket acknowledgement arrived. Four hours later Vast.ai's security team replied in substance. The reply states:</p>
+<ul><li>that the assessments previously communicated <strong>remain unchanged</strong>, so the 14 contested entries are not to be revisited;</li><li>that the remaining submissions are <strong>under review</strong>, without a date;</li><li>that Vast.ai <strong>"independently determines its assessment priorities"</strong> and <strong>"has not agreed to the proposed review or disclosure deadlines"</strong>;</li><li>that under its Vulnerability Disclosure Policy <strong>"monetary rewards are discretionary and are not guaranteed"</strong>;</li><li>that further updates will be provided <strong>"in accordance with"</strong> that policy.</li></ul>
+<p>That reply is published in full, redacted, as entry 16 in <code>correspondence/</code>. The automated acknowledgement is entry 15. Both are quoted above from the message itself, and neither has been paraphrased.</p>
+<p>It is the first written statement on the bounty question in forty-four days, and it is the answer to the question we put on 21 November: the position is that no figure has been offered, and none is guaranteed. It is also the first written refusal of a date.</p>
+<h2>The correspondence</h2>
+<p>All sixteen messages between the reporter and Vast.ai, from the submission on 19 October 2026 to the reply of 1 December 2026, are published in this repository under <code>correspondence/</code>, redacted. Each is accompanied by its SHA-256 in <code>hashes.md</code>.</p>
+<p>Redactions, applied to every message: the reporter's address and name, any receiving address, and all Message-IDs generated on the reporter's side. Addresses at vast.ai are unaltered.</p>
+<h2>The issue types</h2>
+<p>The 276 catalogued entries fall into three areas:</p>
+<ul><li><strong>Tenant isolation</strong> - reachability between containers on one host, and the instance control plane that fronts them.</li><li><strong>Host cloud credentials</strong> - what a tenant container can obtain from the host instance's metadata service.</li><li><strong>Distribution-chain integrity</strong> - what ships inside the vendor's public packages and template catalogue, and how those are verified.</li></ul>
+<h2>Current status</h2>
+<table>
+<thead><tr><th>Item</th><th>Status as of this publication</th></tr></thead>
+<tbody>
+<tr><td>Submission identifier</td><td>A ticket reference, SEC-14, was issued automatically on 2026-12-01. No assessment identifier has been issued.</td></tr>
+<tr><td>Per-entry disposition, 17 Critical entries</td><td>Provided 2026-11-20; all at P4 or Duplicate. Stated unchanged on 2026-12-01.</td></tr>
+<tr><td>Per-entry disposition, remaining 259 entries</td><td>Not provided; no date given. Stated "under review" on 2026-12-01 without a date.</td></tr>
+<tr><td>Remediation status per entry</td><td>No fix confirmed to the reporter for any entry</td></tr>
+<tr><td>Bounty determination</td><td>No figure offered. On 2026-12-01 Vast.ai stated that rewards are "discretionary and are not guaranteed".</td></tr>
+<tr><td>Review and disclosure deadlines</td><td>On 2026-12-01 Vast.ai stated it has "not agreed to the proposed review or disclosure deadlines".</td></tr>
+<tr><td>CVE identifiers</td><td>Requested from MITRE; identifiers pending assignment</td></tr>
+<tr><td>External referral</td><td>CERT/CC, 27 November 2026, reference [to be filled]</td></tr>
+<tr><td>Regulatory record</td><td>FTC complaint, 10 December 2026, reference [to be filled]</td></tr>
+</tbody>
+</table>
+<h2>Independent third-party corroboration</h2>
+<p>On 29 September 2026, CloudSEK (Global Threat Intelligence) published "TOPHIT Part 2: Renting the Attack Surface", documenting an active GPU-hijacking operation against the vast.ai platform. The documented attack chain includes: enumerating GPU hosts through vast.ai's public API; scanning exposed instance ports; exfiltrating environment variables and credentials (98 dumps including API keys and cloud credentials); renting co-located containers on the same physical host to scan the Docker bridge network; and obtaining a root shell on an unprotected Jupyter instance - at a total attacker cost of USD 6.69.</p>
+<p>The mechanisms documented by CloudSEK correspond to the same platform surfaces described in our report (co-tenant network reachability, instance environment variable exposure, unauthenticated portal endpoints). That report was published one day before the exposure window of the intrusion Vast.ai disclosed to its customers on 9 October 2026.</p>
+<p>We cite this as published third-party research. We make no claim about any relationship between that operation and the disclosed intrusion.</p>
+<h2>What Vast.ai's own public statements say</h2>
+<p><strong>Enterprise page:</strong></p>
+<blockquote>"Single-Tenant Isolation — … complete environment isolation and <strong>preventing cross-tenant risks</strong>."</blockquote>
+<p>&gt;</p>
+<blockquote>"Data Sovereignty — … <strong>guaranteed removal of all residual data across the stack</strong>."</blockquote>
+<p><strong>Security FAQ (docs.vast.ai):</strong></p>
+<blockquote>"Each container is <strong>completely separate</strong> from others on the same host machine with: … <strong>Network isolation</strong> …"</blockquote>
+<p><strong>Compliance article (October 2024, still live):</strong></p>
+<blockquote>"With a <strong>six-year track record of no major incidents</strong>, Vast.ai remains a trusted choice for Fortune 500 companies and individuals alike."</blockquote>
+<p><strong>Vast.ai's own customer notice (9 October 2026):</strong> an intrusion affecting part of its fleet, exposure window 2026-09-30 12:40 – 10-02 16:43 UTC.</p>
+<p>The entries VAST-0022, VAST-0016, VAST-0001/0002 and VAST-0006/0021 are the observations in our report that do not match the statements above. Whether they constitute exceptions under Vast.ai's SOC 2 Type II programme (stated as continuous from 1 April 2025) is a question for Vast.ai and its auditor; this page does not make that determination.</p>
+<h2>What this page does not contain</h2>
+<ul><li>No customer data, credentials or wallet material.</li><li>No step-by-step exploitation detail for entries that remain open.</li><li>No customer names; no contact with customers; no contact with third parties.</li><li>No reproduction of Vast.ai's assessment reasoning, only the disposition labels they issued.</li></ul>
+<h2>The reporter's conduct</h2>
+<ul><li>Testing used accounts and instances registered and rented by the reporter.</li><li>Same-host probes were read-only status checks; no customer content was retrieved or retained.</li><li>The most recent evidence record in the submitted archive is dated <strong>2026-10-03</strong>. No testing has been performed since that date.</li><li>Nothing from the submission was published before this page.</li></ul>
+<h2>Bounty status</h2>
+<p>A bounty request covering the priced entries was submitted with the report on 19 October 2026, in an annex titled Valuation Basis. That annex prices each entry against published programme ceilings and was delivered before any date in this record was set. On 21 November 2026 we asked Vast.ai to state a figure and its basis for each contested entry. No figure has been stated.</p>
+<p>Our publication dates are set by our disclosure policy and do not depend on whether any bounty is paid.</p>
+<h2>Contact</h2>
+<p>security@voidrelic.org</p>
+<footer>
+<p>Published 2026-12-04. Corrections: see <code>errata.md</code> in the repository.
+Technical detail is published separately on 2027-01-17.
+Contact: <code>security@voidrelic.org</code></p>
+</footer>
+</main>
+</body>
+</html>
