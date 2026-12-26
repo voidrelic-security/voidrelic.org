@@ -58,6 +58,7 @@ exploitation of open items.**
 | 2026-12-01 | Date by which we asked Vast.ai to respond |
 | 2026-12-04 | This page published |
 | 2026-12-19 | FTC complaint filed (FTC Report No. 211708645) |
+| 2026-12-26 | Six CVE requests submitted to MITRE CNA-LR (CAN-2026-2059763, CAN-2026-2059765, CAN-2026-2059766, CAN-2026-2059767, CAN-2026-2059768, CAN-2026-2059769); CVE identifiers pending |
 | 2027-01-17 | Technical advisory scheduled (ninetieth day after submission) |
 
 ## What Vast.ai said (verbatim)
@@ -187,7 +188,7 @@ The 276 catalogued entries fall into three areas:
 | Remediation status per entry | No fix confirmed to the reporter for any entry |
 | Bounty determination | No figure offered. On 2026-12-01 Vast.ai stated that rewards are "discretionary and are not guaranteed". |
 | Review and disclosure deadlines | On 2026-12-01 Vast.ai stated it has "not agreed to the proposed review or disclosure deadlines". |
-| CVE identifiers | Not yet requested. We intend to submit to MITRE for the entries that meet its criteria after publication. |
+| CVE identifiers | Six requests submitted to MITRE CNA-LR on 26 December 2026; request tracking: CAN-2026-2059763, CAN-2026-2059765, CAN-2026-2059766, CAN-2026-2059767, CAN-2026-2059768, CAN-2026-2059769. CVE identifiers pending review. |
 | External referral | CERT/CC, 27 November 2026, reference [to be filled] |
 | Regulatory record | FTC complaint filed 19 December 2026, FTC Report No. 211708645 |
 
